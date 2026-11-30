@@ -6,7 +6,7 @@ Rulesets that tell AI agents how to work on a project. `CLAUDE.md` applies to ev
 
 | File | Use it for | Contents | Sources |
 |------|------------|----------|---------|
-| [`CLAUDE.md`](CLAUDE.md) | Every project | Working agreements, existing code conventions, model policy, documentation lookup | Own rules |
+| [`CLAUDE.md`](CLAUDE.md) | Every project | Working agreements, existing code conventions, project memory, model policy, documentation lookup | Own rules |
 | [`C.md`](C.md) | C code | Naming, control flow, formatting, error handling, macros, headers, comments | [C Coding Standard](https://users.ece.cmu.edu/~eno/coding/CCodingStandard.html), with deviations |
 | [`Embedded.md`](Embedded.md) | Any embedded project | Hardware access, memory, interrupts, timing, non-volatile memory, safety | General embedded practice, not checked against a reference |
 | [`ESP-IDF.md`](ESP-IDF.md) | ESP-IDF projects | Components, configuration, errors, FreeRTOS, events, NVS, security | [ESP-IDF documentation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/) and own recommendations |
@@ -43,6 +43,8 @@ When rules differ, the one higher on this list applies:
 @rules/Embedded.md
 @rules/C.md
 ```
+
+`CLAUDE.md` keeps project memory in `.claude/SNAPSHOT.md` and `.claude/BACKLOG.md`. Add both to the project's `.gitignore`.
 
 `CLAUDE.md` requires the Context7 MCP server for documentation lookup. Set it up, or remove those rules.
 

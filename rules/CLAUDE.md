@@ -22,6 +22,22 @@ If the project is not written from scratch:
 - Do not copy bugs or unsafe practices for the sake of consistency. Point them out to the user
 
 
+### PROJECT MEMORY
+
+`.claude/SNAPSHOT.md` describes the architecture. `.claude/BACKLOG.md` holds open work. Neither is committed.
+
+- At the start of a task, read `.claude/SNAPSHOT.md` and `.claude/BACKLOG.md`, if they exist
+- If one is missing, create it when there is something to record
+- The code is the truth. If the snapshot disagrees with it, fix the snapshot and tell the user
+- After the user approves a plan, write it to the backlog with enough detail for another session to carry it out
+- Add found bugs, stubs and ideas to the backlog. Do not act on them unasked
+- If a task is unfinished, write the next step under `>RESUME HERE` in the backlog
+- When a task is complete and verified, remove it from the backlog
+- If a task is not verified, keep it in the backlog and state what still needs checking
+- Update the snapshot only if the architecture changed
+- Keep the snapshot short, about 100 lines: components, responsibilities, data flow and key decisions. Leave out what is obvious from the code. If it needs much more, tell the user
+- Tell the user what changed in these files
+
 ### MODEL POLICY
 
 - ALWAYS use the highest available model
