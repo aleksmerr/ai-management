@@ -1,64 +1,17 @@
-# Embedded Rules
+### EMBEDDED
 
-Rules for any embedded project. Language rules are in `C.md`, and framework rules in their own files (such as `ESP-IDF.md`).
-
-Priority when rules differ: existing project conventions (see `CLAUDE.md`), then the framework file, then this file, then `C.md`.
-
-## Know the hardware
-
-- Identify the MCU, board, toolchain and memory limits before writing code.
-- Take pins, registers and timings from the datasheet, reference manual, schematic and errata. If they are missing, ask. Never guess them.
-
-## Hardware access
-
-- Use `volatile` for hardware registers and data shared with ISRs. Do not rely on it for atomicity or synchronization.
-- Use fixed-width types, and do not assume endianness or structure padding.
-- Keep hardware access behind a driver layer, so that application logic can be tested on a PC.
-- Name register masks and bit positions.
-- Respect the access rules of each register, such as write-one-to-clear bits and reserved fields.
-
-## Memory
-
-- Avoid dynamic allocation after initialization.
-- Avoid recursion and large stack buffers.
-- Check flash and RAM usage after a change.
-- Release memory, handles and drivers on every error path.
-- Respect the alignment and memory region requirements of DMA buffers, and keep them valid until the transfer ends.
-
-## Interrupts
-
-- Keep ISRs short, and defer the work to the main loop or a task.
-- Never block, delay, or allocate or free memory in an ISR.
-- Call only interrupt-safe functions.
-- Protect data shared with other code, using atomic access or a short critical section.
-- Clear the interrupt flag as the hardware requires.
-
-## Timing and concurrency
-
-- Give every wait on hardware a timeout, and handle it.
-- Make timer comparisons safe against counter wraparound.
-- Do not use calibrated empty loops for timing. Use timers.
-- Never busy-wait for something that can be blocked on or signalled by an interrupt.
-- Keep critical sections short, with no blocking calls inside them.
-
-## Non-volatile memory
-
-- Handle power loss during a write, so that valid data is never left half updated.
-- Verify stored data, for example with a checksum, and fall back to safe defaults.
-- Limit write frequency to protect against wear.
-- Version the layout of stored data, so that firmware updates can migrate it.
-- Check the result of every initialization, read, write and commit.
-- Never erase stored data to recover from an error without considering what is lost.
-
-## Reliability
-
-- Put outputs in a safe state at startup and after a fault.
-- Use a watchdog, and feed it only when the system is healthy.
-- Treat a watchdog timeout as a problem to investigate. Shorten the work before raising the timeout.
-- Validate data from sensors and communication links, including range, length and checksum.
-
-## Safety when working on hardware
-
-- Ask before flashing or erasing a device, writing fuses or changing the bootloader.
-- Confirm any change to clock, power or pin settings that could damage the board.
-- State what was only compiled, what was simulated and what was tested on hardware.
+- Take pins, registers and timings from the datasheet, schematic or errata; if they are missing, ask, never guess
+- Keep ISRs short and non-blocking: no delays, no allocation, only interrupt-safe calls; defer work to a task
+- `volatile` for registers and ISR-shared data, but it doesn't make access atomic: protect shared data with atomics or
+  a short critical section
+- No dynamic allocation in hot paths
+- Give every wait on hardware a timeout and handle it; make tick comparisons wraparound-safe
+- Keep DMA buffers aligned, in a DMA-capable region and valid until the transfer ends
+- Release memory, handles and drivers on every error path
+- Validate data from sensors and links (range, length, checksum)
+- Keep flash/NVS reads and writes to a minimum (e.g. save a brightness slider's value when it's released, not on every
+  value change while dragging)
+- Stored data: survive power loss mid-write, fall back to safe defaults on bad data, and never erase it to recover from
+  an error without saying what is lost
+- Ask before flashing or erasing a device, burning fuses, or changing the bootloader, clock, power or pin settings
+- Say what was only compiled, what was tested on hardware, and what wasn't checked
