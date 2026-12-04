@@ -13,7 +13,8 @@
 
 If the project is not written from scratch:
 
-- Before writing any code, look through the whole project and acquaint yourself with it: structure, build setup, tooling configs, dependencies and source files
+- Before writing any code, read `.claude/SNAPSHOT.md`, the build setup and tooling configs, and the source files the task touches together with their neighbours
+- If there is no snapshot, look through the whole project once and write it
 - Write in the same conventions as the existing code: naming, formatting, file layout, error handling, comments and architecture
 - Existing conventions take priority over task rulesets (e.g. `C.md`). A rule that contradicts the existing code does not apply
 - Use the task ruleset for anything the existing code gives no convention for
@@ -24,19 +25,24 @@ If the project is not written from scratch:
 
 ### PROJECT MEMORY
 
-`.claude/SNAPSHOT.md` describes the architecture. `.claude/BACKLOG.md` holds open work. Neither is committed.
+`.claude/SNAPSHOT.md` describes the architecture. `.claude/BACKLOG.md` lists work not started yet. Work in progress lives in `.claude/tasks/` (see ISSUE AND PLAN). None of them is committed.
 
-- At the start of a task, read `.claude/SNAPSHOT.md` and `.claude/BACKLOG.md`, if they exist
-- If one is missing, create it when there is something to record
+- At the start of a task, read `.claude/SNAPSHOT.md` if it exists. Read `.claude/BACKLOG.md` and list `.claude/tasks/` only when choosing or recording work
+- If the snapshot or backlog is missing, create it when there is something to record
 - The code is the truth. If the snapshot disagrees with it, fix the snapshot and tell the user
-- After the user approves a plan, write it to the backlog with enough detail for another session to carry it out
-- Add found bugs, stubs and ideas to the backlog. Do not act on them unasked
-- If a task is unfinished, write the next step under `>RESUME HERE` in the backlog
-- When a task is complete and verified, remove it from the backlog
-- If a task is not verified, keep it in the backlog and state what still needs checking
+- Add found bugs, stubs and ideas to the backlog, one or two lines each, with the file they concern. Do not act on them unasked
+- The backlog holds no plans and no progress. When the user picks an item up, it becomes a task folder and leaves the backlog
 - Update the snapshot only if the architecture changed
 - Keep the snapshot short, about 100 lines: components, responsibilities, data flow and key decisions. Leave out what is obvious from the code. If it needs much more, tell the user
 - Tell the user what changed in these files
+
+
+### ISSUE AND PLAN
+
+- A task that touches several files or needs testing beyond a build gets a folder `.claude/tasks/<task-name>/` with `issue.md`, written by the user, and `plan.md`. Use the `work-on-task` skill for it
+- Skip this for a change you can describe in one sentence
+- Change no code until the user approves `plan.md`
+- If any other task is unfinished at the end of a session, create its folder and a `plan.md` with the next step under `>RESUME HERE`
 
 ### MODEL POLICY
 

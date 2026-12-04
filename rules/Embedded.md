@@ -15,3 +15,8 @@
   an error without saying what is lost
 - Ask before flashing or erasing a device, burning fuses, or changing the bootloader, clock, power or pin settings
 - Say what was only compiled, what was tested on hardware, and what wasn't checked
+- In `issue.md`, also require the chip, board revision and SDK/toolchain version; ask for them if missing
+- In `plan.md`, also list:
+  - The impact on stack, heap, flash and RAM, and on task priorities and timing
+  - Risks to ISR safety, concurrency, watchdogs and blocking calls
+  - For each step, the check on hardware (log line, measurement, observed behaviour) apart from the build and host tests
