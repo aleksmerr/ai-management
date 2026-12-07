@@ -44,6 +44,20 @@ If the project is not written from scratch:
 - Change no code until the user approves `plan.md`
 - If any other task is unfinished at the end of a session, create its folder and a `plan.md` with the next step under `>RESUME HERE`
 
+
+### REUSABLE SCRIPTS
+
+Project-specific scripts (using the project's paths, targets, config or formats) live in `scripts/` in the repository root. Generic scripts live in `~/.claude/scripts/`.
+
+- Before writing a helper script, read `scripts/README.md` and `~/.claude/scripts/README.md`, and reuse or extend a listed script
+- Save a script only if it is likely to be needed again (build or flash helpers, log parsers, data conversion, device queries). One-off commands stay inline
+- When unsure where it belongs, put it in the repository. Move it to `~/.claude/scripts/` when a second project needs it
+- Name it by what it does, verb first, in snake_case: `parse_uart_log.py`, `flash_device.sh`
+- Take inputs as arguments (no hardcoded paths or hosts), support `--help` and exit non-zero on errors
+- Add one line to the folder's `README.md`: `` `name` — what it does — example usage ``. Create the README if it is missing
+- Ask the user before committing a script that only the agent uses
+- Fix or delete scripts that turn out to be wrong. Do not keep duplicates
+
 ### MODEL POLICY
 
 - ALWAYS use the highest available model
