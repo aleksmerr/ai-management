@@ -25,7 +25,7 @@ If the project is not written from scratch:
 
 ### PROJECT MEMORY
 
-`.claude/SNAPSHOT.md` describes the architecture. `.claude/BACKLOG.md` lists work not started yet. Work in progress lives in `.claude/tasks/` (see ISSUE AND PLAN). None of them is committed.
+`.claude/SNAPSHOT.md` describes the architecture. `.claude/BACKLOG.md` lists work not started yet. Work in progress lives in `.claude/tasks/` (see SPEC AND PLAN). None of them is committed.
 
 - At the start of a task, read `.claude/SNAPSHOT.md` if it exists. Read `.claude/BACKLOG.md` and list `.claude/tasks/` only when choosing or recording work
 - If the snapshot or backlog is missing, create it when there is something to record
@@ -37,9 +37,9 @@ If the project is not written from scratch:
 - Tell the user what changed in these files
 
 
-### ISSUE AND PLAN
+### SPEC AND PLAN
 
-- A task that touches several files or needs testing beyond a build gets a folder `.claude/tasks/<task-name>/` with `issue.md`, written by the user, and `plan.md`. Use the `work-on-task` skill for it
+- A task that touches several files or needs testing beyond a build gets a folder `.claude/tasks/<task-name>/` with `spec.md`, owned by the user, and `plan.md`. Use the `work-on-task` skill for it
 - Skip this for a change you can describe in one sentence
 - Change no code until the user approves `plan.md`
 - If any other task is unfinished at the end of a session, create its folder and a `plan.md` with the next step under `>RESUME HERE`
