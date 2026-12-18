@@ -6,7 +6,7 @@ Reusable instructions that an AI agent loads for a particular task. Each skill i
 
 | Skill | Use it for | Command |
 |-------|------------|---------|
-| [`name-a-commit`](name-a-commit/SKILL.md) | Suggesting a commit name in the form `type: description`, without committing anything | `/name-a-commit [description]` |
+| [`name-a-commit`](name-a-commit/SKILL.md) | Suggesting a commit command in the form `type: description` for the staged changes, without committing anything | `/name-a-commit` |
 | [`work-on-task`](work-on-task/SKILL.md) | Working on a task through a `spec.md` and a reviewed `plan.md` in `.claude/tasks/<task-name>/`, one stage per run | `/work-on-task [task-name]` |
 
 ## Usage with Claude Code

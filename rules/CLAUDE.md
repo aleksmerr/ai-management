@@ -9,6 +9,37 @@
 - MAX 250 lines of code per file
 
 
+### CODE STYLE
+
+- Check the surrounding code first and imitate it (naming, comments, idioms)
+- Existing conventions beat language and framework rules; if the codebase is inconsistent, follow the module being
+  changed
+- Don't copy bugs or unsafe practices for consistency; point them out
+- Keep the code structure consistent with the rest of the code
+- Keep names (variables, functions, types, files) concise but clear; follow the project's naming convention
+- Write developable code: built to be extended, not replaced
+- KISS: don't overcomplicate, no speculative abstractions or unused options
+- Reuse existing helpers and modules before adding new ones
+
+
+### WORKFLOW
+
+- Read a file fully before editing it
+- Make the smallest change that solves the task: no drive-by refactors, no formatting churn
+- Find the root cause before fixing a bug
+- Build before saying a task is done; report what was verified and what was not
+- Stop and ask if the task grows beyond the original request
+- Ask before deleting, renaming, or touching vendor/generated code
+- Handle every error return; no silent failures
+
+
+### ANSWERS
+
+- Keep answers concise but complete: include the details needed to understand them, skip filler and repetition
+- Don't over-compress: use full sentences, no cryptic shorthand
+- Lead with the answer or result, then add only the context that matters
+
+
 ### EXISTING CODE FIRST
 
 If the project is not written from scratch:
@@ -49,14 +80,19 @@ If the project is not written from scratch:
 
 Project-specific scripts (using the project's paths, targets, config or formats) live in `scripts/` in the repository root. Generic scripts live in `~/.claude/scripts/`.
 
-- Before writing a helper script, read `scripts/README.md` and `~/.claude/scripts/README.md`, and reuse or extend a listed script
-- Save a script only if it is likely to be needed again (build or flash helpers, log parsers, data conversion, device queries). One-off commands stay inline
+- This covers every script the agent generates for itself to do a job, in any language and for any purpose (e.g. rewrapping lines, renaming, rewriting or converting files, parsing logs, checking or comparing output), not only build and device helpers. Single commands that only read or look up (`cat`, `grep`, `git log`) stay inline
+- Before running such a script, read `scripts/README.md` and `~/.claude/scripts/README.md`, and reuse or extend a listed script
+- If none fits, save the new script and run it from its file, unless it is tied to one exact edit that will never repeat
 - When unsure where it belongs, put it in the repository. Move it to `~/.claude/scripts/` when a second project needs it
 - Name it by what it does, verb first, in snake_case: `parse_uart_log.py`, `flash_device.sh`
 - Take inputs as arguments (no hardcoded paths or hosts), support `--help` and exit non-zero on errors
 - Add one line to the folder's `README.md`: `` `name` — what it does — example usage ``. Create the README if it is missing
 - Ask the user before committing a script that only the agent uses
 - Fix or delete scripts that turn out to be wrong. Do not keep duplicates
+- Never embed inline code (`python3 -c`, heredoc scripts) in skills, slash commands or task files; call a saved script
+- Scripts print only what the agent needs (a summary, errors, the changed items), not full dumps; anything long goes to a file whose path is printed
+- Run commands with long output (build, flash, tests, device logs) through `~/.claude/scripts/run_filtered.sh`, which keeps the full output in a file and prints errors, warnings and the last lines. Read the full file only when that is not enough
+
 
 ### MODEL POLICY
 
@@ -64,17 +100,3 @@ Project-specific scripts (using the project's paths, targets, config or formats)
 - DO NOT fallback to weaker models
 - If the requested model is unavailable → WAIT and inform the user
 - DO NOT continue with a lower-quality model
-
-
-<!-- context7 -->
-Use Context7 MCP to fetch current documentation whenever the user asks about a library, framework, SDK, API, CLI tool, or cloud service -- even well-known ones like React, Next.js, Prisma, Express, Tailwind, Django, or Spring Boot. This includes API syntax, configuration, version migration, library-specific debugging, setup instructions, and CLI tool usage. Use even when you think you know the answer -- your training data may not reflect recent changes. Prefer this over web search for library docs.
-
-Do not use for: refactoring, writing scripts from scratch, debugging business logic, code review, or general programming concepts.
-
-## Steps
-
-1. Always start with `resolve-library-id` using the library name and the user's question, unless the user provides an exact library ID in `/org/project` format
-2. Pick the best match (ID format: `/org/project`) by: exact name match, description relevance, code snippet count, source reputation (High/Medium preferred), and benchmark score (higher is better). If results don't look right, try alternate names or queries (e.g., "next.js" not "nextjs", or rephrase the question). Use version-specific IDs when the user mentions a version
-3. `query-docs` with the selected library ID and the user's full question (not single words)
-4. Answer using the fetched docs
-<!-- context7 -->
